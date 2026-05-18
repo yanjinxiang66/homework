@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>木星宇宙</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+}
+
+body{
+    width:100%;
+    height:100vh;
+
+    background:
+    radial-gradient(circle at bottom,
+    #101533 0%,
+    #000 70%);
+}
+
+/* 星空 */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 100px 150px,#aaa,transparent),
+    radial-gradient(2px 2px at 300px 250px,#fff,transparent),
+    radial-gradient(1px 1px at 500px 100px,#ddd,transparent),
+    radial-gradient(2px 2px at 800px 400px,#fff,transparent);
+
+    background-repeat:repeat;
+    background-size:1000px 600px;
+
+    animation:starsMove 100s linear infinite;
+}
+
+/* 银河雾气 */
+.nebula{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:
+    radial-gradient(circle at 30% 40%,
+    rgba(255,180,100,0.08),
+    transparent 40%),
+
+    radial-gradient(circle at 70% 60%,
+    rgba(100,100,255,0.06),
+    transparent 45%);
+}
+
+/* 木星 */
+.planet{
+    position:absolute;
+
+    width:320px;
+    height:320px;
+
+    border-radius:50%;
+
+    top:55%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:
+    repeating-linear-gradient(
+        to bottom,
+        #c68642 0px,
+        #d9a066 20px,
+        #8b5a2b 40px,
+        #e0b07a 60px,
+        #7a4a20 80px
+    );
+
+    box-shadow:
+    0 0 60px rgba(255,180,100,0.5),
+    0 0 140px rgba(255,120,50,0.3);
+
+    animation:float 6s ease-in-out infinite;
+}
+
+/* 星球光环 */
+.ring{
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    border:2px solid rgba(255,255,255,0.12);
+
+    border-radius:50%;
+
+    top:55%;
+    left:50%;
+
+    transform:translate(-50%,-50%) rotateX(75deg);
+
+    animation:spin 18s linear infinite;
+}
+
+/* 标题 */
+h1{
+    position:absolute;
+
+    top:8%;
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:60px;
+
+    font-family:Arial;
+
+    letter-spacing:10px;
+
+    text-shadow:
+    0 0 10px orange,
+    0 0 30px #ff8800;
+}
+
+/* 星空移动 */
+@keyframes starsMove{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(1000px);
+    }
+}
+
+/* 星球漂浮 */
+@keyframes float{
+    0%,100%{
+        transform:translate(-50%,-50%) translateY(0px);
+    }
+
+    50%{
+        transform:translate(-50%,-50%) translateY(-25px);
+    }
+}
+
+/* 光环旋转 */
+@keyframes spin{
+    from{
+        transform:translate(-50%,-50%) rotateX(75deg) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-50%,-50%) rotateX(75deg) rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="nebula"></div>
+
+<h1>JUPITER</h1>
+
+<div class="ring"></div>
+
+<div class="planet"></div>
+
+</body>
+</html>
